@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <title>ProParts | اتصل بنا</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <a href="index.html" class="logo">Pro<span>Parts</span>.</a>
+            <nav class="nav-links">
+                <a href="index.html">الرئيسية</a>
+                <a href="shop.html">المنتجات</a>
+                <a href="tracking.html">تتبع الطلب</a>
+                <a href="wishlist.html">المفضلة</a>
+                <a href="contact.html" class="active">اتصل بنا</a>
+            </nav>
+            <div class="header-actions">
+                <a href="shop.html" class="btn-outline" style="padding: 8px 16px; font-size: 0.9rem;">تسوق الآن</a>
+                <div class="wishlist-icon" onclick="window.location.href='wishlist.html'"
+                    style="cursor: pointer; position: relative; margin-left: 15px;">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path
+                            d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+                        </path>
+                    </svg>
+                </div>
+                <div class="cart-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="9" cy="21" r="1" />
+                        <circle cx="20" cy="21" r="1" />
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+                    </svg>
+                    <span class="cart-count">0</span>
+                </div>
+                <!-- Mobile Menu Toggle -->
+                <button class="menu-toggle">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container" style="padding-top: 150px; text-align: center;">
+        <h1 class="section-title">تواصل معنا</h1>
+        <p style="color: var(--text-muted); max-width: 600px; margin: 0 auto 50px;">
+            نحن هنا لمساعدتكم في اختيار القطع المناسبة وصيانتها. زورونا في ورشتنا أو اتصلوا بنا.
+        </p>
+
+        <div
+            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; text-align: right;">
+            <div
+                style="background: var(--bg-card); padding: 30px; border-radius: var(--radius-md); border: 1px solid var(--border-color);">
+                <h3>📍 العنوان</h3>
+                <p style="margin-top: 10px; color: var(--text-muted);">
+                    المنطقة الصناعية، التجمع الخامس<br>
+                    القاهرة، مصر
+                </p>
+            </div>
+            <div
+                style="background: var(--bg-card); padding: 30px; border-radius: var(--radius-md); border: 1px solid var(--border-color);">
+                <h3>📞 الهاتف / واتساب</h3>
+                <p style="margin-top: 10px; color: var(--text-muted); direction: ltr;">
+                    <a href="https://wa.me/201014864240" target="_blank" style="color: var(--primary-color);">+20 10
+                        14864240</a>
+                </p>
+            </div>
+            <div
+                style="background: var(--bg-card); padding: 30px; border-radius: var(--radius-md); border: 1px solid var(--border-color);">
+                <h3>📱 فيسبوك</h3>
+                <p style="margin-top: 10px; color: var(--text-muted);">
+                    <a href="https://www.facebook.com/share/1D4g5bz5KR/" target="_blank"
+                        style="color: var(--primary-color);">زيارة صفحتنا</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Overlay -->
+    <div class="cart-overlay">
+        <div class="cart-modal">
+            <div class="cart-header">
+                <h2>سلة المشتريات</h2><button class="close-cart">×</button>
+            </div>
+            <div class="cart-items"></div>
+            <div class="cart-total">
+                <div class="total-row"><span>المجموع:</span><span class="cart-total-price">0.00 ج.م</span></div>
+                <button class="btn btn-primary" style="width: 100%;">إتمام الشراء</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/products_data.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProParts | قطع غيار سيارات أصلية</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <a href="index.html" class="logo">Pro<span>Parts</span>.</a>
+
+            <nav class="nav-links">
+                <a href="index.html">الرئيسية</a>
+                <a href="shop.html">المنتجات</a>
+                <a href="tracking.html">تتبع الطلب</a>
+                <a href="wishlist.html">المفضلة</a>
+                <a href="contact.html">اتصل بنا</a>
+            </nav>
+
+            <div class="header-actions">
+                <a href="shop.html" class="btn-outline" style="padding: 8px 16px; font-size: 0.9rem;">تسوق الآن</a>
+                <div class="wishlist-icon" onclick="window.location.href='wishlist.html'"
+                    style="cursor: pointer; position: relative; margin-left: 15px;">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path
+                            d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+                        </path>
+                    </svg>
+                </div>
+                <div class="cart-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="9" cy="21" r="1" />
+                        <circle cx="20" cy="21" r="1" />
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+                    </svg>
+                    <span class="cart-count">0</span>
+                </div>
+                <!-- Mobile Menu Toggle -->
+                <button class="menu-toggle">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg-text">ProParts</div>
+        <div class="container">
+            <div class="hero-content">
+                <h1>طور أداء<br><span style="color: var(--primary-color)">سيارتك</span>.</h1>
+                <p>قطع غيار أصلية ومعدلة لأداء رياضي فائق. جودة عالية وتوصيل سريع إلى باب منزلك.</p>
+                <div style="display: flex; gap: 15px; margin-bottom: 30px;">
+                    <button class="btn btn-primary" onclick="window.location.href='shop.html'">تسوق الآن</button>
+                    <button class="btn btn-outline" onclick="window.location.href='shop.html'">تصفح الأقسام</button>
+                </div>
+
+                <!-- Hero Search -->
+                <div class="search-bar"
+                    style="display: flex; gap: 10px; max-width: 500px; background: rgba(255, 255, 255, 0.05); padding: 10px; border-radius: var(--radius-md); backdrop-filter: blur(10px);">
+                    <input type="text" class="search-input" placeholder="ابحث عن قطعة غيار (مثال: تيل، زيت، فوانيس...)"
+                        style="flex: 1; background: transparent; border: none; color: white; padding: 0 10px; font-size: 1rem;">
+                    <button class="btn btn-primary">بحث</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search Section (Removed/Simplified or kept as quick jump) -->
+    <!-- We can remove search from home if it's on shop, or keep it to redirect. Let's redirect search in JS later or just keep simple for now -->
+
+    <!-- Products Section -->
+    <section class="products" id="products">
+        <div class="container">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <h2 class="section-title">أحدث المنتجات</h2>
+                <a href="shop.html" class="btn-outline" style="border: none; color: var(--primary-color);">عرض كل
+                    المنتجات &larr;</a>
+            </div>
+            <div class="products-grid">
+                <!-- Products injected by JS (Only 4) -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="logo">Pro<span>Parts</span>.</div>
+                    <p style="color: var(--text-muted); margin-top: 15px; font-size: 0.9rem;">
+                        الوجهة الأولى لعشاق السيارات. قطع غيار موثوقة، شحن سريع، ودعم فني متخصص.
+                    </p>
+                </div>
+                <div class="footer-col">
+                    <h3>المتجر</h3>
+                    <ul>
+                        <li><a href="shop.html?category=االموتور">قطع غيار الأداء</a></li>
+                        <li><a href="shop.html?category=الصيانة">قطع غيار بديلة</a></li>
+                        <li><a href="shop.html?category=إكسسوارات">إكسسوارات داخلية</a></li>
+                        <li><a href="shop.html?category=إكسسوارات">إكسسوارات خارجية</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>الدعم</h3>
+                    <ul>
+                        <li><a href="tracking.html">تتبع الطلب</a></li>
+                        <li><a href="contact.html">دليل التركيب</a></li>
+                        <li><a href="https://wa.me/201014864240" target="_blank">واتساب مباشر</a></li>
+                        <li><a href="https://www.facebook.com/share/1D4g5bz5KR/" target="_blank">صفحة فيسبوك</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>النشرة البريدية</h3>
+                    <p style="color: #666; font-size: 0.9rem; margin-bottom: 10px;">احصل على عروض خاصة وأخبار.</p>
+                    <div style="display: flex;">
+                        <input type="email" placeholder="البريد الإلكتروني"
+                            style="background: #111; border: 1px solid #333; padding: 10px; color: white; border-radius: 0 4px 4px 0; width: 100%;">
+                        <button
+                            style="background: var(--primary-color); border: none; color: white; padding: 0 15px; border-radius: 4px 0 0 4px; cursor: pointer;">←</button>
+                    </div>
+                </div>
+            </div>
+            <div
+                style="text-align: center; color: #444; padding-top: 30px; border-top: 1px solid #1a1a1a; font-size: 0.8rem;">
+                © 2024 ProParts. جميع الحقوق محفوظة.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Overlay -->
+    <div class="cart-overlay">
+        <div class="cart-modal">
+            <div class="cart-header">
+                <h2>سلة المشتريات</h2>
+                <button class="close-cart">×</button>
+            </div>
+            <div class="cart-items">
+                <!-- Items injected by JS -->
+            </div>
+            <div class="cart-total">
+                <div class="total-row">
+                    <span>المجموع:</span>
+                    <span class="cart-total-price">0.00 ج.م</span>
+                </div>
+                <button class="btn btn-primary" style="width: 100%;">إتمام الشراء</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/products_data.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>

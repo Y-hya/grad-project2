@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProParts | تتبع طلبك</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        .tracking-section {
+            padding: 150px 0 100px;
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .tracking-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        .tracking-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+
+        .tracking-form {
+            margin-top: 30px;
+        }
+
+        .tracking-input {
+            width: 100%;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: white;
+            font-family: inherit;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .tracking-btn {
+            width: 100%;
+            padding: 15px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .tracking-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+
+        .status-result {
+            margin-top: 30px;
+            padding: 20px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.03);
+            display: none;
+            text-align: right;
+        }
+
+        .status-step {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+            opacity: 0.5;
+        }
+
+        .status-step.active {
+            opacity: 1;
+            font-weight: bold;
+        }
+
+        .status-step.completed {
+            opacity: 1;
+            color: #4caf50;
+        }
+
+        .step-icon {
+            width: 30px;
+            height: 30px;
+            background: #333;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .status-step.active .step-icon {
+            background: var(--primary-color);
+        }
+
+        .status-step.completed .step-icon {
+            background: #4caf50;
+            color: black;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <a href="index.html" class="logo">Pro<span>Parts</span>.</a>
+            <nav class="nav-links">
+                <a href="index.html">الرئيسية</a>
+                <a href="shop.html">المنتجات</a>
+                <a href="tracking.html" class="active">تتبع الطلب</a>
+                <a href="wishlist.html">المفضلة</a>
+                <a href="contact.html">اتصل بنا</a>
+            </nav>
+            <div class="header-actions">
+                <div class="wishlist-icon" onclick="window.location.href='wishlist.html'"
+                    style="cursor: pointer; position: relative; margin-left: 15px;">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path
+                            d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+                        </path>
+                    </svg>
+                </div>
+                <div class="cart-icon" onclick="openCart()">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="9" cy="21" r="1" />
+                        <circle cx="20" cy="21" r="1" />
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+                    </svg>
+                    <span class="cart-count">0</span>
+                </div>
+                <!-- Mobile Menu Toggle -->
+                <button class="menu-toggle">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Tracking Section -->
+    <section class="tracking-section">
+        <div class="container">
+            <div class="tracking-card">
+                <div class="tracking-icon">📦</div>
+                <h1>تتبع حالة طلبك</h1>
+                <p style="color: #aaa;">أدخل رقم الطلب المرسل إليك في رسالة التأكيد.</p>
+
+                <div class="tracking-form">
+                    <input type="text" id="order-id" class="tracking-input" placeholder="مثال: #ORD-4921">
+                    <button class="tracking-btn" onclick="trackOrder()">بحث</button>
+                </div>
+
+                <div class="status-result" id="status-result">
+                    <h3 style="margin-bottom: 20px; color: white;">حالة الطلب <span id="res-id"></span></h3>
+
+                    <div class="status-step completed">
+                        <div class="step-icon">✓</div>
+                        <div>تم استلام الطلب</div>
+                    </div>
+                    <div class="status-step active" id="step-processing">
+                        <div class="step-icon">⚙️</div>
+                        <div>جاري التجهيز بالمخازن</div>
+                    </div>
+                    <div class="status-step" id="step-shipped">
+                        <div class="step-icon">🚚</div>
+                        <div>تم الشحن</div>
+                    </div>
+                    <div class="status-step" id="step-delivered">
+                        <div class="step-icon">🏠</div>
+                        <div>تم التوصيل</div>
+                    </div>
+
+                    <p style="margin-top: 20px; font-size: 0.9rem; color: #888;">موعد الوصول المتوقع: <span
+                            style="color: white;" id="delivery-date">...</span></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="logo">تيربو<span>قطع</span>.</div>
+                    <p style="color: var(--text-muted); margin-top: 15px; font-size: 0.9rem;">
+                        الوجهة الأولى لعشاق السيارات. جودة، سرعة، وثقة.
+                    </p>
+                </div>
+                <div class="footer-col">
+                    <h3>المتجر</h3>
+                    <ul>
+                        <li><a href="shop.html">جميع المنتجات</a></li>
+                        <li><a href="shop.html?category=الصيانة">الصيانة</a></li>
+                        <li><a href="shop.html?category=إكسسوارات">الإكسسوارات</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>الدعم</h3>
+                    <ul>
+                        <li><a href="tracking.html">تتبع الطلب</a></li>
+                        <li><a href="contact.html">اتصل بنا</a></li>
+                        <li><a href="https://wa.me/201014864240" target="_blank">واتساب</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div
+                style="text-align: center; color: #444; padding-top: 30px; border-top: 1px solid #1a1a1a; font-size: 0.8rem;">
+                © 2024 ProParts.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Overlay -->
+    <div class="cart-overlay">
+        <!-- Defined in JS -->
+        <div class="cart-modal">
+            <div class="cart-header">
+                <h2>سلة المشتريات</h2>
+                <button class="close-cart">×</button>
+            </div>
+            <div class="cart-items"></div>
+            <div class="cart-total">
+                <div class="total-row"><span>المجموع:</span><span class="cart-total-price">0.00 ج.م</span></div>
+                <button class="btn btn-primary" style="width: 100%;">إتمام الشراء</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/products_data.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        function trackOrder() {
+            const id = document.getElementById('order-id').value;
+            const res = document.getElementById('status-result');
+
+            if (!id) {
+                alert("برجاء إدخال رقم الطلب");
+                return;
+            }
+
+            // Simulate Loading
+            const btn = document.querySelector('.tracking-btn');
+            btn.textContent = "جاري البحث...";
+            btn.disabled = true;
+
+            setTimeout(() => {
+                btn.textContent = "بحث";
+                btn.disabled = false;
+                res.style.display = 'block';
+                document.getElementById('res-id').textContent = id;
+
+                // Set fake delivery date
+                const today = new Date();
+                const delivery = new Date(today);
+                delivery.setDate(delivery.getDate() + 3);
+                document.getElementById('delivery-date').textContent = delivery.toLocaleDateString('ar-EG');
+
+            }, 1000);
+        }
+    </script>
+</body>
+
+</html>
